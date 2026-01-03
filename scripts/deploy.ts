@@ -1,0 +1,26 @@
+import { ethers } from "hardhat";
+
+async function main() {
+    const currentTimestampInSeconds = Math.round(Date.now() / 1000);
+    const unlockTime = currentTimestampInSeconds + 60;
+
+    const score = 0;
+
+    console.log("Deploying ChromaticClash contract...");
+
+    const ChromaticClash = await ethers.getContractFactory("ChromaticClash");
+    const chromaticClash = await ChromaticClash.deploy();
+
+    await chromaticClash.waitForDeployment();
+
+    console.log(
+        `ChromaticClash deployed to ${await chromaticClash.getAddress()}`
+    );
+}
+
+// We recommend this pattern to be able to use async/await everywhere
+// and properly handle errors.
+main().catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+});
